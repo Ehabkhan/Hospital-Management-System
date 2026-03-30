@@ -1,0 +1,11 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+<h1>Patient Details</h1>
+<p><strong>Name:</strong> {{ patient.user.get_full_name }}</p>
+<p><strong>Age:</strong> {{ patient.age }}</p>
+<p><strong>Contact:</strong> {{ patient.contact }}</p>
+<p><strong>Medical History:</strong> {{ patient.medical_history }}</p>
+<a href="{% url 'patient_update' patient.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'patient_list' %}" class="btn btn-secondary">Back</a>
+{% endblock %}

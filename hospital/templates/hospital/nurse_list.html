@@ -1,0 +1,28 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+<h1>Nurses</h1>
+<a href="{% url 'nurse_create' %}" class="btn btn-primary">Add Nurse</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for nurse in nurses %}
+        <tr>
+            <td>{{ nurse.user.get_full_name }}</td>
+            <td>{{ nurse.department }}</td>
+            <td>
+                <a href="{% url 'nurse_detail' nurse.pk %}" class="btn btn-info btn-sm">View</a>
+                <a href="{% url 'nurse_update' nurse.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'nurse_delete' nurse.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

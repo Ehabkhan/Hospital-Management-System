@@ -1,0 +1,11 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+<h1>Delete Appointment</h1>
+<p>Are you sure you want to delete the appointment for {{ appointment.patient.user.get_full_name }} with {{ appointment.doctor.user.get_full_name }} on {{ appointment.date }} at {{ appointment.time }}?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url 'appointment_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
